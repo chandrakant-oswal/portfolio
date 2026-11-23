@@ -1,0 +1,11 @@
+{
+  "id": "yuri-portfolio",
+  "name": "Yuri Portfolio",
+  "description": "Public portfolio website",
+  "capabilities": ["static-site"],
+  "files": [
+    "client/index.html",
+    "client/src/App.tsx",
+    "client/src/pages/Home.tsx"
+  ]
+}
