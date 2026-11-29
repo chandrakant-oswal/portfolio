@@ -309,8 +309,8 @@ export default function Home() {
   const visibleCmsSections = cmsLoaded ? cmsSections.filter((section) => cmsItems.some((item) => item.section === section)) : [];
   const profilePhoto = getExternalUrl(profileData.photo_url);
   const siteLogo = getExternalUrl(siteSettings.logo_url);
-  const siteTitle = typeof siteSettings.site_title === "string" && siteSettings.site_title.trim() ? siteSettings.site_title : "Yuri";
-  const brand = siteLogo ? <img className="site-logo" src={siteLogo} alt={siteTitle} /> : <>Yuri<span className="wordmark-dot">.</span></>;
+  const siteTitle = typeof siteSettings.site_title === "string" && siteSettings.site_title.trim() ? siteSettings.site_title : "Chandrakant";
+  const brand = siteLogo ? <img className="site-logo" src={siteLogo} alt={siteTitle} /> : <>Chandrakant<span className="wordmark-dot">.</span></>;
   const resumeUrl = getExternalUrl(profileData.resume_url);
   const githubUrl = getExternalUrl(profileData.github_url);
   const projectsUrl = getExternalUrl(profileData.projects_url) || githubUrl;
@@ -324,7 +324,7 @@ export default function Home() {
     { label: "YouTube", url: getExternalUrl(profileData.youtube_url), icon: <Youtube size={16} /> },
     { label: "Website", url: getExternalUrl(profileData.website_url), icon: <Globe size={16} /> },
   ].filter((link) => link.url);
-  const publicEmail = typeof profileData.email === "string" && profileData.email.trim() ? profileData.email.trim() : "hello@yuri.dev";
+  const publicEmail = typeof profileData.email === "string" && profileData.email.trim() ? profileData.email.trim() : "me@bychandrakant.com";
   const copyEmail = async () => {
     let message: string;
     if (!navigator.clipboard?.writeText) {
