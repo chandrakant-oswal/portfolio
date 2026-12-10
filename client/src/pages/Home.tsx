@@ -376,7 +376,7 @@ export default function Home() {
         <section id="home" className="hero section-pad">
           <StaggerContainer className="hero-copy">
             <StaggerItem><p className="eyebrow"><span className="sage-dot" />BUILDER  <span>·</span> SECURITY <span>·</span> AI <span>·</span> CLOUD </p></StaggerItem>
-            <StaggerItem><h1>Exploring security,<br /><em>FastAPI,AI  &amp; cloud systems.</em></h1></StaggerItem>
+            <StaggerItem><h1>Exploring security,<br /><em>AI  &amp; cloud systems.</em></h1></StaggerItem>
             <StaggerItem><p className="hero-intro">I build Python backends, experiment with AI-driven security automation, and explore cloud infrastructure always learning, breaking down complex systems, and turning ideas into reliable software and solve real-world problems.</p></StaggerItem>
             <StaggerItem><div className="hero-actions"><motion.a className="hero-cta-primary" href="#projects" whileHover={reduceMotion ? undefined : { y: -3, boxShadow: "0 8px 18px rgba(34,35,32,.12)", transition: { duration: 0.22, ease: "easeOut" } }}>View projects</motion.a><motion.a className="hero-cta-secondary" href="#contact" whileHover={reduceMotion ? undefined : { y: -3, boxShadow: "0 8px 18px rgba(34,35,32,.08)", transition: { duration: 0.22, ease: "easeOut" } }}>Contact me</motion.a></div></StaggerItem>
           </StaggerContainer>
