@@ -375,9 +375,9 @@ export default function Home() {
       <main id="main">
         <section id="home" className="hero section-pad">
           <StaggerContainer className="hero-copy">
-            <StaggerItem><p className="eyebrow"><span className="sage-dot" /> Developer <span>/</span> Builder</p></StaggerItem>
-            <StaggerItem><h1>Python automation,<br /><em>FastAPI &amp; AI.</em></h1></StaggerItem>
-            <StaggerItem><p className="hero-intro">I build robust Python automation scripts, scalable FastAPI backend architectures, and practical AI-driven workflows that eliminate repetitive friction and solve real-world problems.</p></StaggerItem>
+            <StaggerItem><p className="eyebrow"><span className="sage-dot" />BUILDER  <span>·</span> SECURITY <span>·</span> AI <span>·</span> CLOUD </p></StaggerItem>
+            <StaggerItem><h1>Exploring security,<br /><em>FastAPI,AI  &amp; cloud systems.</em></h1></StaggerItem>
+            <StaggerItem><p className="hero-intro">I build Python backends, experiment with AI-driven security automation, and explore cloud infrastructure always learning, breaking down complex systems, and turning ideas into reliable software and solve real-world problems.</p></StaggerItem>
             <StaggerItem><div className="hero-actions"><motion.a className="hero-cta-primary" href="#projects" whileHover={reduceMotion ? undefined : { y: -3, boxShadow: "0 8px 18px rgba(34,35,32,.12)", transition: { duration: 0.22, ease: "easeOut" } }}>View projects</motion.a><motion.a className="hero-cta-secondary" href="#contact" whileHover={reduceMotion ? undefined : { y: -3, boxShadow: "0 8px 18px rgba(34,35,32,.08)", transition: { duration: 0.22, ease: "easeOut" } }}>Contact me</motion.a></div></StaggerItem>
           </StaggerContainer>
           <Reveal trigger="mount" delay={0.48} className="hero-side">
@@ -393,9 +393,9 @@ export default function Home() {
         <SectionReveal id="about" className="about section-pad">
           <Reveal className="section-label"><span>01</span><p>About</p></Reveal>
           <div className="about-grid">
-            <Reveal className="about-copy"><p className="section-kicker">A little context</p><p className="about-lede">I build dependable software by making complex workflows clearer, simpler, and easier to maintain.</p><p className="about-body">Clean code is a practical tool: clear names, focused modules, and predictable behavior make systems easier to test, debug, and extend. I start backend work by understanding the workflow and data boundaries, then design explicit APIs and integrations around them. My focus is maintainable, high-performance Python services that stay reliable as they grow.</p></Reveal>
-            <Reveal className="principles" delay={0.08}><div className="principle"><span className="principle-mark">○</span><div><h3>Clarity</h3><p>Explicit contracts and focused code that is straightforward to maintain.</p></div></div><div className="principle"><span className="principle-mark">◒</span><div><h3>Reliability</h3><p>Thoughtful data boundaries, useful error handling, and predictable APIs.</p></div></div><div className="principle"><span className="principle-mark">⌁</span><div><h3>Performance</h3><p>Efficient solutions that solve the real problem without unnecessary complexity.</p></div></div></Reveal>
-            <Reveal className="about-quote" delay={0.16}><blockquote>“The best systems are clear to use, reliable to run, and straightforward to maintain.”</blockquote><span className="quote-line" /></Reveal>
+            <Reveal className="about-copy"><p className="section-kicker">A little context</p><p className="about-lede">I learn by building—exploring how cloud systems, AI, and security come together in real-world software.</p><p className="about-body">For me, good engineering starts with curiosity. I enjoy diving into new tools, understanding how systems break and scale, and building clean Python backends and automated workflows around them. Right now, my main focus is sharpening my skills across cloud infrastructure, AI integrations, and application security—keeping things practical, adaptable, and grounded in solid fundamentals.</p></Reveal>
+            <Reveal className="principles" delay={0.08}><div className="principle"><span className="principle-mark">○</span><div><h3>Curiosity & Adaptability</h3><p>Quick to pick up new stacks, experiment in isolated environments, and turn unfamiliar concepts into working code.</p></div></div><div className="principle"><span className="principle-mark">◒</span><div><h3>Security Mindset</h3><p>Learning how systems fail so I can build cleaner API boundaries, safer workflows, and resilient backends.</p></div></div><div className="principle"><span className="principle-mark">⌁</span><div><h3>Practical Automation</h3><p>Using Python, AI, and cloud tools to simplify complex tasks and cut out repetitive work.</p></div></div></Reveal>
+            <Reveal className="about-quote" delay={0.16}><blockquote>“Stay curious, understand the fundamentals, and build things that actually work.”</blockquote><span className="quote-line" /></Reveal>
           </div>
         </SectionReveal>
 
