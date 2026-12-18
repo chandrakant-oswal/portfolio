@@ -1,8 +1,10 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import ContentDialog from "@/components/ContentDialog";
 
 type Project = {
   id: string;
+  section: string;
   title: string;
   subtitle?: string | null;
   body?: string | null;
@@ -37,6 +39,7 @@ function getProjectImage(data?: Record<string, unknown>): string {
 
 export default function AllProjects() {
   const [projects, setProjects] = useState<Project[]>([]);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
 
@@ -119,7 +122,14 @@ export default function AllProjects() {
                     <span className="project-index">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h2>{project.title}</h2>
+                    <button
+                      className="project-title-button"
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      aria-haspopup="dialog"
+                    >
+                      <h2>{project.title}</h2>
+                    </button>
                   </div>
                   <p className="all-project-description">
                     {project.subtitle ||
@@ -161,6 +171,12 @@ export default function AllProjects() {
           </div>
         )}
       </main>
+      {selectedProject && (
+        <ContentDialog
+          item={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </div>
   );
 }
