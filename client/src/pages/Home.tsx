@@ -36,9 +36,9 @@ function getStringList(value: unknown): string[] {
 }
 
 const fallbackProjects: CmsItem[] = [
-  { id: "cosmos", section: "projects", title: "Cosmos", subtitle: "Automates cross-platform content publishing, replacing repetitive reposting with one organized workflow.", body: "Built with FastAPI for request orchestration and Supabase for managed persistence, Cosmos centralizes publishing logic behind a maintainable API and provides a foundation for multi-platform integrations.", data: { technologies: ["FastAPI", "Supabase"], tone: "cosmos" }, sort_order: 0 },
-  { id: "telegram", section: "projects", title: "Telegram AI Assistant", subtitle: "Brings an AI assistant into Telegram, turning natural-language prompts into useful answers and concise summaries.", body: "Python coordinates the bot workflow, Telegram Bot API handles message exchange, and OpenAI API generates responses. The familiar chat interface brings message handling and AI-powered processing together in one conversational flow.", data: { technologies: ["Python", "Telegram Bot API", "OpenAI API"], tone: "telegram" }, sort_order: 1 },
-  { id: "maivisto", section: "projects", title: "Maivisto", subtitle: "A puzzle game shaped around clear rules, readable feedback, and satisfying moment-to-moment decisions.", body: "Maivisto focuses on the player experience: each interaction should be understandable, each challenge should reward thought, and feedback should make progress clear. Its self-contained puzzles keep the board readable and progression deliberate.", data: { technologies: [], tone: "maivisto" }, sort_order: 2 },
+  { id: "cosmos", section: "projects", title: "Cosmos", subtitle: "Automates cross-platform content publishing, replacing repetitive reposting with one organized workflow.", body: "Built with FastAPI for request orchestration and Supabase for managed persistence, Cosmos centralizes publishing logic behind a maintainable API and provides a foundation for multi-platform integrations.", data: { technologies: ["FastAPI", "Supabase"], tone: "cosmos", featured: true }, sort_order: 0 },
+  { id: "telegram", section: "projects", title: "Telegram AI Assistant", subtitle: "Brings an AI assistant into Telegram, turning natural-language prompts into useful answers and concise summaries.", body: "Python coordinates the bot workflow, Telegram Bot API handles message exchange, and OpenAI API generates responses. The familiar chat interface brings message handling and AI-powered processing together in one conversational flow.", data: { technologies: ["Python", "Telegram Bot API", "OpenAI API"], tone: "telegram", featured: true }, sort_order: 1 },
+  { id: "maivisto", section: "projects", title: "Maivisto", subtitle: "A puzzle game shaped around clear rules, readable feedback, and satisfying moment-to-moment decisions.", body: "Maivisto focuses on the player experience: each interaction should be understandable, each challenge should reward thought, and feedback should make progress clear. Its self-contained puzzles keep the board readable and progression deliberate.", data: { technologies: [], tone: "maivisto", featured: true }, sort_order: 2 },
 ];
 const fallbackCmsItems: CmsItem[] = [
   { id: "skill-python", section: "skills", title: "Python", subtitle: "Automation, scripting, and reliable backend workflows.", data: { category: "languages" }, sort_order: 0 },
@@ -305,6 +305,7 @@ export default function Home() {
   const projectItems = (liveProjectItems.length > 0 ? liveProjectItems : fallbackProjects)
     .slice()
     .sort((left, right) => Number(right.data?.featured === true) - Number(left.data?.featured === true) || left.sort_order - right.sort_order);
+  const featuredProjectItems = projectItems.filter((project) => project.data?.featured === true);
   const cmsSections = ["skills", "experience", "education", "achievements", "blog", "testimonials"] as const;
   const visibleCmsSections = cmsLoaded ? cmsSections.filter((section) => cmsItems.some((item) => item.section === section)) : [];
   const profilePhoto = getExternalUrl(profileData.photo_url);
@@ -400,8 +401,8 @@ export default function Home() {
 
         <SectionReveal id="projects" className="projects section-pad">
           <Reveal className="section-label"><span>02</span><p>Featured projects</p><a href="/projects">View all projects <ArrowUpRight size={14} /></a></Reveal>
-          <div className="project-grid">
-            {projectItems.map((project, index) => {
+          {featuredProjectItems.length > 0 ? <div className="project-grid">
+            {featuredProjectItems.map((project, index) => {
               const data = project.data ?? {};
               const technologies = Array.isArray(data.technologies) ? data.technologies as string[] : [];
               const tone = typeof data.tone === "string" ? data.tone : "cosmos";
@@ -417,7 +418,7 @@ export default function Home() {
                 <ProjectArtwork imageUrl={projectImage} title={project.title} tone={tone} />
               </Reveal>;
             })}
-          </div>
+          </div> : <p className="featured-projects-empty">No featured projects yet.</p>}
         </SectionReveal>
 
         <div className="cms-sections section-pad">

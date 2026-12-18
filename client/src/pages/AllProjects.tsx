@@ -53,6 +53,7 @@ export default function AllProjects() {
           throw new Error("Projects response is invalid");
         setProjects(
           result.items
+            .filter(project => project.data?.featured !== true)
             .slice()
             .sort((left, right) => left.sort_order - right.sort_order)
         );
@@ -98,9 +99,7 @@ export default function AllProjects() {
             Projects couldn’t be loaded right now. Please try again later.
           </p>
         ) : projects.length === 0 ? (
-          <p className="all-projects-status">
-            No projects have been added yet.
-          </p>
+          <p className="all-projects-status">No additional projects yet.</p>
         ) : (
           <div className="all-project-grid">
             {projects.map((project, index) => {
