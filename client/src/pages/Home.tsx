@@ -313,7 +313,6 @@ export default function Home() {
   const brand = siteLogo ? <img className="site-logo" src={siteLogo} alt={siteTitle} /> : <>Chandrakant<span className="wordmark-dot">.</span></>;
   const resumeUrl = getExternalUrl(profileData.resume_url);
   const githubUrl = getExternalUrl(profileData.github_url);
-  const projectsUrl = getExternalUrl(profileData.projects_url) || githubUrl;
   const linkedinUrl = getExternalUrl(profileData.linkedin_url);
   const twitterUrl = getExternalUrl(profileData.twitter_url);
   const socialLinks = [
@@ -400,7 +399,7 @@ export default function Home() {
         </SectionReveal>
 
         <SectionReveal id="projects" className="projects section-pad">
-          <Reveal className="section-label"><span>02</span><p>Featured projects</p>{projectsUrl && <a href={projectsUrl} target="_blank" rel="noreferrer">View all projects <ArrowUpRight size={14} /></a>}</Reveal>
+          <Reveal className="section-label"><span>02</span><p>Featured projects</p><a href="/projects">View all projects <ArrowUpRight size={14} /></a></Reveal>
           <div className="project-grid">
             {projectItems.map((project, index) => {
               const data = project.data ?? {};
